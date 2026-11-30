@@ -1,59 +1,99 @@
 {
   "metadata": {
-    "generated_at": "2026-11-23T14:01:17Z",
-    "week_start": "2026-11-16",
-    "week_end": "2026-11-23",
+    "generated_at": "2026-11-30T12:06:04Z",
+    "week_start": "2026-11-23",
+    "week_end": "2026-11-30",
     "version": "3.1.0"
   },
   "summary": {
-    "total_papers": 5,
+    "total_papers": 10,
     "papers_by_track": {
-      "spc": 1,
-      "exp_design": 4,
-      "reliability": 0
+      "spc": 3,
+      "exp_design": 5,
+      "reliability": 2
     }
   },
-  "synthesis": "# QE ArXiv Watch Weekly\n**Week ending November 23, 2026**\n\n## The clever move this week: measure what ordinary designs miss\n\nA control chart can miss a process change even when every sensor still looks normal on its own. Nascimento and colleagues’ \\(C_n\\)-chart looks instead at the *joint* density of the sensor readings—so an unusual relationship between otherwise familiar measurements can trigger an alarm. That’s a useful reminder running through this week’s papers: better decisions often come not from collecting more data, but from choosing observations that reveal the structure we care about.\n\nThe chart fits distributions to individual sensor measurements, joins them with a copula, then flags observations whose estimated joint density is unusually low. In a simulated dependence reversal, it detected the change in an average of 8.1 observations, versus 48 for a calibrated Hotelling \\(T^2\\) chart and 227 for separate marginal charts. The theoretical in-control average run length is exactly \\(1/\\alpha\\) when the baseline parameters are known and observations are independent. In practice, Phase I estimation matters: with a target run length of 200, some reported simulations fell short, especially with only 100 baseline observations. Still, the computation looks promising for sensor applications: fitting at 20 variables took under a minute in the reported tests, and scoring 10,000 new observations took at most 0.23 seconds.\n\n## Designing experiments around the information you need\n\nThree of the DOE papers tackle a familiar engineering problem from different angles: how to get more useful information from a limited experimental budget.\n\nFor online A/B testing, Gupta et al. optimize action-level sampling probabilities alongside a reward-prediction control variate. In simulations, their design reached the mean squared error of a balanced test using just 39–51% of its traffic, and delivered 1.5–2.1 times the power at 10,000 interactions. That’s especially relevant when tests are costly or traffic is scarce. The results are simulation-based, though; teams will want to validate the reward model and design on their own historical data before trusting the savings.\n\nFor computer experiments, Pronzato et al. focus on average distance from a random point in the domain to its nearest design point—a different goal from simply avoiding close pairs or covering the worst gap. Their high-dimensional designs use carefully selected hypercube vertices, with fractional-factorial subsets and greedy selection helping build strong intermediate designs. The practical wrinkle: good coverage of the full space can trade off against good low-dimensional projections. If downstream analysis depends on particular factors or slices, inspect those projections rather than relying on a single space-filling score.\n\nNetwork experiments have their own version of the coverage problem. Liu et al.’s FANCI sequentially chooses network-and-treatment combinations to learn how outcomes vary with neighborhood exposure. In simulations, after seven experiments it substantially outperformed random selection and a maximum-model-change benchmark at recovering overall and spillover effects. Their online-game study also found exposure-dependent effects that a model ignoring interference could not represent. For quality engineers working with connected systems—plants, suppliers, or users—this is a reminder that one unit’s treatment can change another’s outcome.\n\nFinally, Shamekh et al. ask which time-series observations make dynamical-model parameters identifiable. In Lorenz-96, adding measurements of the fast field to a short record of slow variables sharply improved recovery of fast-process parameters. The broader lesson travels well: before extending a measurement campaign, ask whether you’re observing the variables and time scales that distinguish the competing explanations.\n\nThis week’s common thread is thoughtful allocation: of sensor attention, test traffic, design points, networks, and measurement time. Where in your process are we collecting plenty of data—but not the data that can tell us what changed?",
+  "synthesis": "# QE ArXiv Watch Weekly  \n**Week ending November 30, 2026**\n\nA model can be accurate on average and still be badly wrong exactly where you need to make a decision. That’s the uncomfortable lesson from this week’s concrete-release study—and a useful thread running through the papers: better engineering decisions often depend less on clever optimization than on knowing what information your data and models *don’t* provide.\n\n## Designing experiments together—and with imperfect clues\n\nSeveral DOE papers push beyond the idea of one experimenter making one sequence of choices. In **Hedman et al.’s MD-BED**, multiple designers pursue a shared inference goal but act on separate local histories. Train their policies independently, and they can waste budget repeating one another’s work. Joint training improved pooled information in source localization: with three designers and 12 experiments, the reported information lower bound rose from 7.18 to 8.45, while the coordination gap roughly halved. The practical idea is appealing: keep execution decentralized, but optimize the team as a team.\n\nOther work asks how to make each experiment count when the evidence is messy or incomplete. **Shi et al.’s RHOPE** uses LLM-generated proxy outcomes to guide adaptive treatment allocation. Strong proxies reduced regret in a cancer-drug example, but weak proxies made decisions worse than using no proxy. That’s a timely caution for anyone eager to put generated predictions into a test plan: proxy quality and the reliability of its estimated moments matter.\n\nIn materials research, **Sevi et al.** tackle a more structural problem: if training data never include certain combinations of components, those combinations may be unidentifiable from the existing data. A support-informed basis and targeted joint measurements improved prediction over a generic basis; just 20 labels also helped rank which component pairs deserved attention. The important distinction: you can’t optimize your way out of missing support without collecting some of the missing combinations.\n\nTwo further studies extend adaptive design to decisions with higher stakes. **Zhao et al.’s BHARP** learns which treatment-and-patient groups can reasonably borrow information from one another. It sharply reduced incorrect intervention deactivation in homogeneous and sparse-signal simulations, though a fixed borrowing model did better when its additive assumptions were correct. **Kawato et al.** adapt both recruitment and treatment assignment to estimate long-term effects from short-term outcomes plus observational data; their design reduced variance by 13.1% in simulation and supported time-uniform monitoring. Together, these papers make a useful point: adaptation pays when it respects the structure of the problem—not when it merely adds flexibility.\n\n## Reliability: calibration where the decision happens\n\nThe concrete study by **Upadhye et al.** deserves a second look. A Gaussian process had low overall prediction error, yet at its chosen mix it predicted 98.5% compliance when realized compliance was only 72.7%. A weighted conformal release protocol controlled the failure rate, but released in just 14.6% of decisions—and wasn’t best on expected loss. A safety guarantee is valuable, but so is asking whether the policy is useful enough to operate.\n\nFor accelerated reliability testing, **Okodoa et al.** show why sample-size plans should account for prior uncertainty and production-location effects. Resampling historical units suggested 28 units where Bayesian assurance called for 36 or 60. Under the smaller recommendation, assurance was about 83%, not the 90% target. “More data” isn’t the only issue; uncertainty about what the data represent belongs in the plan too.\n\n## Monitoring that explains its alarms\n\nThe monitoring papers lean toward diagnosis, not just detection. **CHASM** filters proposed multivariate change points and identifies which variables or distributional features drove an accepted change; in one comparison, it cut change-count MAPE from 46% to 2%. **Forcina et al.** monitor changing functional relationships and use contribution plots to point toward affected model components. **Bhuniya et al.** detect shifts in image boundaries quickly—but, by design, not intensity changes that leave those boundaries intact.\n\nThat last caveat is a good closing question for any monitoring project: are we watching the feature that actually signals trouble, or simply the feature that’s easiest to chart?",
   "papers": [
     {
-      "id": "2611.23820v1",
-      "title": "Sensor Monitoring Towards Industry 4.0: Bridging Concepts on the $C_n$ Multivariate Control Chart",
-      "authors": "Diego C. Nascimento|Ana C. S. Batista|Francisco Louzada|Paulo H. Ferreira",
-      "submitted": "2026-11-18",
+      "id": "2611.37272v1",
+      "title": "MD-BED: Coordinating Multiple Designers in Bayesian Experimental Design",
+      "authors": "Marcel Hedman",
+      "submitted": "2026-11-27",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.37272v1"
+    },
+    {
+      "id": "2611.36790v1",
+      "title": "Bayesian Hierarchical Adaptive Random Partition (BHARP) Model for Factorial Adaptive Platform Trials",
+      "authors": "Xianglin Zhao|Shirin Golchi",
+      "submitted": "2026-11-27",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.36790v1"
+    },
+    {
+      "id": "2611.35497v1",
+      "title": "Releasing Low-Carbon Concrete Mixes on Model Predictions: A Case Study of Miscalibration at the Selected Mix and of Release Protocols with a Guaranteed Failure Rate",
+      "authors": "Neelesh S. Upadhye",
+      "submitted": "2026-11-26",
+      "track": "reliability",
+      "link": "https://arxiv.org/pdf/2611.35497v1"
+    },
+    {
+      "id": "2611.33582v1",
+      "title": "Unsupervised and explainable authorization of change point in multivariate industrial data for trustworthy system and process monitoring",
+      "authors": "Justyna Witulska|Tomasz Barszcz|Agnieszka Wyłomańska|Ireneusz Jabłoński",
+      "submitted": "2026-11-25",
       "track": "spc",
-      "link": "https://arxiv.org/pdf/2611.23820v1"
+      "link": "https://arxiv.org/pdf/2611.33582v1"
     },
     {
-      "id": "2611.24757v3",
-      "title": "Variance-Optimal Counterfactual Policy Design for Sample-Efficient Online A/B Testing",
-      "authors": "Shashank Gupta|Subhadeep Maji",
-      "submitted": "2026-11-18",
+      "id": "2611.33767v1",
+      "title": "RHOPE: LLM-Augmented Adaptive Experimental Design with Complex Contextual Information",
+      "authors": "Bowen Shi|Bo Li",
+      "submitted": "2026-11-25",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.24757v3"
+      "link": "https://arxiv.org/pdf/2611.33767v1"
     },
     {
-      "id": "2611.24507v1",
-      "title": "Sparse designs via quantization of the uniform measure on high-dimensional hypercubes",
-      "authors": "Luc Pronzato|Anatoly Zhigljavsky",
-      "submitted": "2026-11-18",
-      "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.24507v1"
+      "id": "2611.35141v1",
+      "title": "Bayesian assurance for sample size determination in accelerated reliability demonstration testing with location effects",
+      "authors": "Juliana Ruth Okodoa|Kiran Prajapat|Aleksandra Svalova|Kevin J. Wilson",
+      "submitted": "2026-11-25",
+      "track": "reliability",
+      "link": "https://arxiv.org/pdf/2611.35141v1"
     },
     {
-      "id": "2611.24143v1",
-      "title": "Fill-Distance-Guided Active Learning for Causal Function Recovery under Network Interference",
-      "authors": "Peiyao Liu|Hongtao Zhu|Sizhe Zhang|Yang Su|Zhenyu Zhao|Nan Chen",
-      "submitted": "2026-11-18",
-      "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.24143v1"
+      "id": "2611.32936v1",
+      "title": "Statistical Process Monitoring of Functional Linear Models",
+      "authors": "Davide Forcina|Antonio Lepore|Kamran Paynabar",
+      "submitted": "2026-11-24",
+      "track": "spc",
+      "link": "https://arxiv.org/pdf/2611.32936v1"
     },
     {
-      "id": "2611.23526v1",
-      "title": "Linking Dynamical Time Scales and Experimental Design to Parameter Identifiability from Time-Series Observations",
-      "authors": "Sara Shamekh|Viviana Acquaviva",
-      "submitted": "2026-11-17",
+      "id": "2611.30700v1",
+      "title": "Sequential Monitoring of Image Streams Using Energy Statistics",
+      "authors": "Shreetama Bhuniya|Sourav De|Anik Roy|Partha Sarathi Mukherjee",
+      "submitted": "2026-11-23",
+      "track": "spc",
+      "link": "https://arxiv.org/pdf/2611.30700v1"
+    },
+    {
+      "id": "2611.30595v1",
+      "title": "Adaptive experiments with observational data: Efficient experimental design and asymptotic time-uniform inference for long-term treatment effects",
+      "authors": "Kentaro Kawato",
+      "submitted": "2026-11-23",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.23526v1"
+      "link": "https://arxiv.org/pdf/2611.30595v1"
+    },
+    {
+      "id": "2611.30070v1",
+      "title": "Stable but Hidden: Identifiability and Experimental Design under Missing Compositional Support",
+      "authors": "Harry Sevi|Joonatan E. M. Laulainen",
+      "submitted": "2026-11-23",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.30070v1"
     }
   ]
 }

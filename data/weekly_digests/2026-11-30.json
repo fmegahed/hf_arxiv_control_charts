@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-30T12:06:04Z",
+    "week_start": "2026-11-23",
+    "week_end": "2026-11-30",
+    "version": "3.1.0"
+  },
+  "summary": {
+    "total_papers": 10,
+    "papers_by_track": {
+      "spc": 3,
+      "exp_design": 5,
+      "reliability": 2
+    }
+  },
+  "synthesis": "# QE ArXiv Watch Weekly  \n**Week ending November 30, 2026**\n\nA model can be accurate on average and still be badly wrong exactly where you need to make a decision. That’s the uncomfortable lesson from this week’s concrete-release study—and a useful thread running through the papers: better engineering decisions often depend less on clever optimization than on knowing what information your data and models *don’t* provide.\n\n## Designing experiments together—and with imperfect clues\n\nSeveral DOE papers push beyond the idea of one experimenter making one sequence of choices. In **Hedman et al.’s MD-BED**, multiple designers pursue a shared inference goal but act on separate local histories. Train their policies independently, and they can waste budget repeating one another’s work. Joint training improved pooled information in source localization: with three designers and 12 experiments, the reported information lower bound rose from 7.18 to 8.45, while the coordination gap roughly halved. The practical idea is appealing: keep execution decentralized, but optimize the team as a team.\n\nOther work asks how to make each experiment count when the evidence is messy or incomplete. **Shi et al.’s RHOPE** uses LLM-generated proxy outcomes to guide adaptive treatment allocation. Strong proxies reduced regret in a cancer-drug example, but weak proxies made decisions worse than using no proxy. That’s a timely caution for anyone eager to put generated predictions into a test plan: proxy quality and the reliability of its estimated moments matter.\n\nIn materials research, **Sevi et al.** tackle a more structural problem: if training data never include certain combinations of components, those combinations may be unidentifiable from the existing data. A support-informed basis and targeted joint measurements improved prediction over a generic basis; just 20 labels also helped rank which component pairs deserved attention. The important distinction: you can’t optimize your way out of missing support without collecting some of the missing combinations.\n\nTwo further studies extend adaptive design to decisions with higher stakes. **Zhao et al.’s BHARP** learns which treatment-and-patient groups can reasonably borrow information from one another. It sharply reduced incorrect intervention deactivation in homogeneous and sparse-signal simulations, though a fixed borrowing model did better when its additive assumptions were correct. **Kawato et al.** adapt both recruitment and treatment assignment to estimate long-term effects from short-term outcomes plus observational data; their design reduced variance by 13.1% in simulation and supported time-uniform monitoring. Together, these papers make a useful point: adaptation pays when it respects the structure of the problem—not when it merely adds flexibility.\n\n## Reliability: calibration where the decision happens\n\nThe concrete study by **Upadhye et al.** deserves a second look. A Gaussian process had low overall prediction error, yet at its chosen mix it predicted 98.5% compliance when realized compliance was only 72.7%. A weighted conformal release protocol controlled the failure rate, but released in just 14.6% of decisions—and wasn’t best on expected loss. A safety guarantee is valuable, but so is asking whether the policy is useful enough to operate.\n\nFor accelerated reliability testing, **Okodoa et al.** show why sample-size plans should account for prior uncertainty and production-location effects. Resampling historical units suggested 28 units where Bayesian assurance called for 36 or 60. Under the smaller recommendation, assurance was about 83%, not the 90% target. “More data” isn’t the only issue; uncertainty about what the data represent belongs in the plan too.\n\n## Monitoring that explains its alarms\n\nThe monitoring papers lean toward diagnosis, not just detection. **CHASM** filters proposed multivariate change points and identifies which variables or distributional features drove an accepted change; in one comparison, it cut change-count MAPE from 46% to 2%. **Forcina et al.** monitor changing functional relationships and use contribution plots to point toward affected model components. **Bhuniya et al.** detect shifts in image boundaries quickly—but, by design, not intensity changes that leave those boundaries intact.\n\nThat last caveat is a good closing question for any monitoring project: are we watching the feature that actually signals trouble, or simply the feature that’s easiest to chart?",
+  "papers": [
+    {
+      "id": "2611.37272v1",
+      "title": "MD-BED: Coordinating Multiple Designers in Bayesian Experimental Design",
+      "authors": "Marcel Hedman",
+      "submitted": "2026-11-27",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.37272v1"
+    },
+    {
+      "id": "2611.36790v1",
+      "title": "Bayesian Hierarchical Adaptive Random Partition (BHARP) Model for Factorial Adaptive Platform Trials",
+      "authors": "Xianglin Zhao|Shirin Golchi",
+      "submitted": "2026-11-27",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.36790v1"
+    },
+    {
+      "id": "2611.35497v1",
+      "title": "Releasing Low-Carbon Concrete Mixes on Model Predictions: A Case Study of Miscalibration at the Selected Mix and of Release Protocols with a Guaranteed Failure Rate",
+      "authors": "Neelesh S. Upadhye",
+      "submitted": "2026-11-26",
+      "track": "reliability",
+      "link": "https://arxiv.org/pdf/2611.35497v1"
+    },
+    {
+      "id": "2611.33582v1",
+      "title": "Unsupervised and explainable authorization of change point in multivariate industrial data for trustworthy system and process monitoring",
+      "authors": "Justyna Witulska|Tomasz Barszcz|Agnieszka Wyłomańska|Ireneusz Jabłoński",
+      "submitted": "2026-11-25",
+      "track": "spc",
+      "link": "https://arxiv.org/pdf/2611.33582v1"
+    },
+    {
+      "id": "2611.33767v1",
+      "title": "RHOPE: LLM-Augmented Adaptive Experimental Design with Complex Contextual Information",
+      "authors": "Bowen Shi|Bo Li",
+      "submitted": "2026-11-25",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.33767v1"
+    },
+    {
+      "id": "2611.35141v1",
+      "title": "Bayesian assurance for sample size determination in accelerated reliability demonstration testing with location effects",
+      "authors": "Juliana Ruth Okodoa|Kiran Prajapat|Aleksandra Svalova|Kevin J. Wilson",
+      "submitted": "2026-11-25",
+      "track": "reliability",
+      "link": "https://arxiv.org/pdf/2611.35141v1"
+    },
+    {
+      "id": "2611.32936v1",
+      "title": "Statistical Process Monitoring of Functional Linear Models",
+      "authors": "Davide Forcina|Antonio Lepore|Kamran Paynabar",
+      "submitted": "2026-11-24",
+      "track": "spc",
+      "link": "https://arxiv.org/pdf/2611.32936v1"
+    },
+    {
+      "id": "2611.30700v1",
+      "title": "Sequential Monitoring of Image Streams Using Energy Statistics",
+      "authors": "Shreetama Bhuniya|Sourav De|Anik Roy|Partha Sarathi Mukherjee",
+      "submitted": "2026-11-23",
+      "track": "spc",
+      "link": "https://arxiv.org/pdf/2611.30700v1"
+    },
+    {
+      "id": "2611.30595v1",
+      "title": "Adaptive experiments with observational data: Efficient experimental design and asymptotic time-uniform inference for long-term treatment effects",
+      "authors": "Kentaro Kawato",
+      "submitted": "2026-11-23",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.30595v1"
+    },
+    {
+      "id": "2611.30070v1",
+      "title": "Stable but Hidden: Identifiability and Experimental Design under Missing Compositional Support",
+      "authors": "Harry Sevi|Joonatan E. M. Laulainen",
+      "submitted": "2026-11-23",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.30070v1"
+    }
+  ],
+  "rss_item": "    <item>\n      <title>QE ArXiv Watch: Week of November 23 - November 30, 2026<\/title>\n      <link>https://huggingface.co/spaces/fmegahed/arxiv_control_charts<\/link>\n      <guid isPermaLink=\"false\">qe-weekly-2026-11-30<\/guid>\n      <pubDate>Mon, 30 Nov 2026 12:06:04 +0000<\/pubDate>\n      <description><![CDATA[\n<p># QE ArXiv Watch Weekly  \n<strong>Week ending November 30, 2026<\/strong><\/p>\n\n<p>A model can be accurate on average and still be badly wrong exactly where you need to make a decision. That’s the uncomfortable lesson from this week’s concrete-release study—and a useful thread running through the papers: better engineering decisions often depend less on clever optimization than on knowing what information your data and models <em>don’t<\/em> provide.<\/p>\n\n<h3>Designing experiments together—and with imperfect clues<\/h3>\n\n<p>Several DOE papers push beyond the idea of one experimenter making one sequence of choices. In <strong>Hedman et al.’s MD-BED<\/strong>, multiple designers pursue a shared inference goal but act on separate local histories. Train their policies independently, and they can waste budget repeating one another’s work. Joint training improved pooled information in source localization: with three designers and 12 experiments, the reported information lower bound rose from 7.18 to 8.45, while the coordination gap roughly halved. The practical idea is appealing: keep execution decentralized, but optimize the team as a team.<\/p>\n\n<p>Other work asks how to make each experiment count when the evidence is messy or incomplete. <strong>Shi et al.’s RHOPE<\/strong> uses LLM-generated proxy outcomes to guide adaptive treatment allocation. Strong proxies reduced regret in a cancer-drug example, but weak proxies made decisions worse than using no proxy. That’s a timely caution for anyone eager to put generated predictions into a test plan: proxy quality and the reliability of its estimated moments matter.<\/p>\n\n<p>In materials research, <strong>Sevi et al.<\/strong> tackle a more structural problem: if training data never include certain combinations of components, those combinations may be unidentifiable from the existing data. A support-informed basis and targeted joint measurements improved prediction over a generic basis; just 20 labels also helped rank which component pairs deserved attention. The important distinction: you can’t optimize your way out of missing support without collecting some of the missing combinations.<\/p>\n\n<p>Two further studies extend adaptive design to decisions with higher stakes. <strong>Zhao et al.’s BHARP<\/strong> learns which treatment-and-patient groups can reasonably borrow information from one another. It sharply reduced incorrect intervention deactivation in homogeneous and sparse-signal simulations, though a fixed borrowing model did better when its additive assumptions were correct. <strong>Kawato et al.<\/strong> adapt both recruitment and treatment assignment to estimate long-term effects from short-term outcomes plus observational data; their design reduced variance by 13.1% in simulation and supported time-uniform monitoring. Together, these papers make a useful point: adaptation pays when it respects the structure of the problem—not when it merely adds flexibility.<\/p>\n\n<h3>Reliability: calibration where the decision happens<\/h3>\n\n<p>The concrete study by <strong>Upadhye et al.<\/strong> deserves a second look. A Gaussian process had low overall prediction error, yet at its chosen mix it predicted 98.5% compliance when realized compliance was only 72.7%. A weighted conformal release protocol controlled the failure rate, but released in just 14.6% of decisions—and wasn’t best on expected loss. A safety guarantee is valuable, but so is asking whether the policy is useful enough to operate.<\/p>\n\n<p>For accelerated reliability testing, <strong>Okodoa et al.<\/strong> show why sample-size plans should account for prior uncertainty and production-location effects. Resampling historical units suggested 28 units where Bayesian assurance called for 36 or 60. Under the smaller recommendation, assurance was about 83%, not the 90% target. “More data” isn’t the only issue; uncertainty about what the data represent belongs in the plan too.<\/p>\n\n<h3>Monitoring that explains its alarms<\/h3>\n\n<p>The monitoring papers lean toward diagnosis, not just detection. <strong>CHASM<\/strong> filters proposed multivariate change points and identifies which variables or distributional features drove an accepted change; in one comparison, it cut change-count MAPE from 46% to 2%. <strong>Forcina et al.<\/strong> monitor changing functional relationships and use contribution plots to point toward affected model components. <strong>Bhuniya et al.<\/strong> detect shifts in image boundaries quickly—but, by design, not intensity changes that leave those boundaries intact.<\/p>\n\n<p>That last caveat is a good closing question for any monitoring project: are we watching the feature that actually signals trouble, or simply the feature that’s easiest to chart?<\/p><h4>Featured Papers This Week<\/h4><ul><li><strong>Hedman et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.37272v1\">MD-BED: Coordinating Multiple Designers in Bayesian Experimental Design<\/a> <em>(DOE)<\/em><\/li><li><strong>Zhao et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.36790v1\">Bayesian Hierarchical Adaptive Random Partition (BHARP) Model for Factorial Adaptive Platform Trials<\/a> <em>(DOE)<\/em><\/li><li><strong>Upadhye et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.35497v1\">Releasing Low-Carbon Concrete Mixes on Model Predictions: A Case Study of Miscalibration at the Selected Mix and of Release Protocols with a Guaranteed Failure Rate<\/a> <em>(Reliability)<\/em><\/li><li><strong>Witulska et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.33582v1\">Unsupervised and explainable authorization of change point in multivariate industrial data for trustworthy system and process monitoring<\/a> <em>(SPM)<\/em><\/li><li><strong>Shi et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.33767v1\">RHOPE: LLM-Augmented Adaptive Experimental Design with Complex Contextual Information<\/a> <em>(DOE)<\/em><\/li><li><strong>Okodoa et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.35141v1\">Bayesian assurance for sample size determination in accelerated reliability demonstration testing with location effects<\/a> <em>(Reliability)<\/em><\/li><li><strong>Forcina et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.32936v1\">Statistical Process Monitoring of Functional Linear Models<\/a> <em>(SPM)<\/em><\/li><li><strong>Bhuniya et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.30700v1\">Sequential Monitoring of Image Streams Using Energy Statistics<\/a> <em>(SPM)<\/em><\/li><\/ul><hr/><p><strong>Explore More:<\/strong> Visit the <a href=\"https://huggingface.co/spaces/fmegahed/arxiv_control_charts\">QE ArXiv Watch Dashboard<\/a> to browse all papers with AI summaries, interactive filtering, and paper chat.<\/p><p style=\"color: #666; font-size: 0.9em;\">This digest is automatically generated every Monday. Questions or feedback? Open an issue on our <a href=\"https://github.com/fmegahed/arxiv_control_charts\">GitHub repository<\/a>.<\/p>\n]]><\/description>\n    <\/item>"
+}
