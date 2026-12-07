@@ -7,7 +7,7 @@
     <language>en-us</language>
     <copyright>CC BY 4.0 - QE ArXiv Watch</copyright>
     <managingEditor>noreply@example.com (QE ArXiv Watch)</managingEditor>
-    <lastBuildDate>Mon, 30 Nov 2026 12:06:04 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 12:05:49 +0000</lastBuildDate>
     <ttl>10080</ttl>
     <image>
       <url>https://huggingface.co/spaces/fmegahed/arxiv_control_charts/resolve/main/www/favicon.svg</url>
@@ -15,6 +15,28 @@
       <link>https://huggingface.co/spaces/fmegahed/arxiv_control_charts</link>
     </image>
     <atom:link href="https://huggingface.co/spaces/fmegahed/arxiv_control_charts/resolve/main/data/weekly_digest.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>QE ArXiv Watch: Week of November 30 - December 07, 2026</title>
+      <link>https://huggingface.co/spaces/fmegahed/arxiv_control_charts</link>
+      <guid isPermaLink="false">qe-weekly-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 12:05:49 +0000</pubDate>
+      <description><![CDATA[
+<p># QE ArXiv Watch Weekly  
+<strong>Week ending December 7, 2026 · 7 papers</strong></p>
+
+<p>The standout result this week is a lab experiment that found its timing again—automatically—after the apparatus shifted. In ultrafast electron diffraction, Klein et al. used Bayesian design to choose measurement delays sequentially. Their amortized method reached a target uncertainty in about 45 measurements, versus roughly 250 for an expert scan, and detected and re-localized a half-picosecond shift without operator intervention. A slower online optimizer tightened uncertainty faster per measurement, but took about 20 seconds to choose each step; the trained network answered in milliseconds. That’s a useful reminder: the best next experiment is valuable only if you can choose it quickly enough to run.</p>
+
+<p>There’s a broader theme across the week: spend experiments on the decision you need to make, not on collecting information for its own sake. Pelissier et al. take that idea into search problems. Their Joint Root Certification asks whether an initial action still gives access to a near-best outcome, without first identifying the single best continuation. On a protein-design cohort, it used fewer than 4,000 evaluations on average, compared with more than 9,000 for a competing method—and completed all campaigns where the comparator completed 85.7%. The savings were especially striking in a constructed deep search graph. The trade-off is that the guarantees lean on assumptions about the graph and predictive model; a separate validation step uses fresh observations to check against model error.</p>
+
+<p>For computer experiments, two papers focus on what “good coverage” really means. Ahadi et al. show that familiar geometric design rules can be poor proxies for worst-case prediction uncertainty. Their integer-programming approach can certify the G-criterion for ten-run designs even across enormous categorical spaces, and exposes cases where maximin or minimax choices leave substantial predictive-variance performance on the table. Li et al., meanwhile, train a compact geometric graph network to improve space-filling designs. It beat scrambled Sobol’ designs on most of 2,041 held-out specifications and often improved strong classical designs. These are promising results, though the learned gains are modest in some comparisons and the evaluation is still a finite test suite—not a guarantee for every design problem.</p>
+
+<p>A couple of other papers offer practical ideas for specific workflows. Kirsch et al. address a subtle failure in active learning: approximate model refits can make acquisition scores inconsistent with the predictions they’re supposed to evaluate. Their fix averages those conditional predictions into a self-consistent reference; results improved in several image, gene-screening, and sequential-design tests, but not uniformly. Chang et al.’s F-OMA builds treatment designs around both treatment priorities and structured experimental units. Its R package and unit-aware formulation may be worth a look when units are nested or crossed; simulations were encouraging, but one manifold example favored F-OMA for ordinary least squares and not generalized least squares.</p>
+
+<p>Finally, Uribarri et al. quantify the price of exact feature attributions. For models with interactions limited to order four, ArraySHAP computes exact Shapley values with far fewer evaluations than exhaustive enumeration—and substantially outperformed tested estimators at equal cost when higher-order interactions were present.</p>
+
+<p><strong>The question to take into next week:</strong> when our experiments are expensive, are we optimizing prediction accuracy—or the decision we’ll actually make with it?</p><h4>Featured Papers This Week</h4><ul><li><strong>Klein et al.</strong>: <a href="https://arxiv.org/pdf/2612.03137v1">Bayesian Optimal Experimental Design for Time-zero determination</a> <em>(DOE)</em></li><li><strong>Pelissier et al.</strong>: <a href="https://arxiv.org/pdf/2612.02877v1">Certify the decision, not the outcome: Bayesian experimental design on search graphs</a> <em>(DOE)</em></li><li><strong>Ahadi et al.</strong>: <a href="https://arxiv.org/pdf/2612.02634v1">Exact Evaluation and Optimization of the G-Criterion for Categorical Experimental Design: An Integer Programming Approach</a> <em>(DOE)</em></li><li><strong>Kirsch et al.</strong>: <a href="https://arxiv.org/pdf/2612.01381v1">Self-Consistent Mixture Marginals for Lookahead Active Learning and Experimental Design</a> <em>(DOE)</em></li><li><strong>Uribarri et al.</strong>: <a href="https://arxiv.org/pdf/2612.00325v1">The Price of Exact Shapley Values: Lower Bounds by Interaction Order, Deterministic Rules, and ArraySHAP</a> <em>(DOE)</em></li><li><strong>Chang et al.</strong>: <a href="https://arxiv.org/pdf/2611.40955v1">Filtration-Based Orthogonalized Moment Aberration for General Treatment Designs with Structured Experimental Units</a> <em>(DOE)</em></li><li><strong>Li et al.</strong>: <a href="https://arxiv.org/pdf/2611.40551v1">Equivariant Geometric Graph Operators for Incremental and Generalizable Minimax Space-Filling Design</a> <em>(DOE)</em></li></ul><hr/><p><strong>Explore More:</strong> Visit the <a href="https://huggingface.co/spaces/fmegahed/arxiv_control_charts">QE ArXiv Watch Dashboard</a> to browse all papers with AI summaries, interactive filtering, and paper chat.</p><p style="color: #666; font-size: 0.9em;">This digest is automatically generated every Monday. Questions or feedback? Open an issue on our <a href="https://github.com/fmegahed/arxiv_control_charts">GitHub repository</a>.</p>
+]]></description>
+    </item>
     <item>
       <title>QE ArXiv Watch: Week of November 23 - November 30, 2026</title>
       <link>https://huggingface.co/spaces/fmegahed/arxiv_control_charts</link>
@@ -276,35 +298,6 @@
 <p>Across sensors, benchmarks, grids, and agents, the trend is the same: <strong>optimize and report against the thing you actually claim</strong>—not the convenient proxy.</p>
 
 <p>So: in your world, what’s the proxy you’ve been optimizing because it was easy to compute—and what would change if you optimized the deployed decision rule instead?</p><h4>Featured Papers This Week</h4><ul><li><strong>Marques et al.</strong>: <a href="https://arxiv.org/pdf/2610.01237v1">Sparse Experimental Design for Nonsmooth Estimators via Bilevel Optimization</a> <em>(Experimental Design)</em></li><li><strong>Teng et al.</strong>: <a href="https://arxiv.org/pdf/2609.39639v1">Marginal Response Surface Elicitation for Zero-Label Tabular Learning</a> <em>(Experimental Design)</em></li><li><strong>Hardy et al.</strong>: <a href="https://arxiv.org/pdf/2610.00651v1">Agent Evaluation Reliability: More Tasks Won&apos;t (Always) Fix An Agent Leaderboard</a> <em>(Reliability)</em></li><li><strong>Boland et al.</strong>: <a href="https://arxiv.org/pdf/2609.36751v1">Measures of Reliability Risk for the Australian Energy Sector</a> <em>(Reliability)</em></li><li><strong>Pan et al.</strong>: <a href="https://arxiv.org/pdf/2609.35316v1">Reliability Engineering for AI Systems: Challenges, Methods, and Directions</a> <em>(Reliability)</em></li></ul><hr/><p><strong>Explore More:</strong> Visit the <a href="https://huggingface.co/spaces/fmegahed/arxiv_control_charts">QE ArXiv Watch Dashboard</a> to browse all papers with AI summaries, interactive filtering, and paper chat.</p><p style="color: #666; font-size: 0.9em;">This digest is automatically generated every Monday. Questions or feedback? Open an issue on our <a href="https://github.com/fmegahed/arxiv_control_charts">GitHub repository</a>.</p>
-]]></description>
-    </item>
-    <item>
-      <title>QE ArXiv Watch: Week of September 21 - September 28, 2026</title>
-      <link>https://huggingface.co/spaces/fmegahed/arxiv_control_charts</link>
-      <guid isPermaLink="false">qe-weekly-2026-09-28</guid>
-      <pubDate>Mon, 28 Sep 2026 12:11:07 +0000</pubDate>
-      <description><![CDATA[
-<p>The most useful reminder from this week’s lone submission: <strong>when you’re chasing failure probabilities like 10⁻⁶, “just run more Monte Carlo” isn’t a plan — it’s a budget bonfire.</strong> Sharma et al. pull together 10–15 years of structural reliability work and, in the process, give us a very pragmatic map of <em>which rare‑event tool to reach for</em> depending on geometry, dimension, and whether time is part of the failure definition.</p>
-
-<p>If you do reliability work in any domain (structures, aerospace, energy, complex mechanical systems), the storyline will feel familiar: we’re trying to estimate vanishingly small failure probabilities under messy nonlinear limit states, often with high-dimensional uncertainty. Practitioners care because these are exactly the regimes where qualification-by-testing breaks down and naive simulation becomes impossible. The review even puts a number on the pain: to estimate <code>P_F ≈ 10^{-6}</code> with ~10% relative error, crude Monte Carlo can push you toward <strong>~10⁸ samples</strong>. That’s not “overnight on the cluster”; that’s “rethink the method.”</p>
-
-<p>What’s nice is how the review organizes the ecosystem:</p>
-
-<p><strong>1) Fast approximations (FORM/SORM) still matter — but only when they’re honest.</strong>  
-For time-invariant problems with relatively smooth limit states, FORM/SORM remain attractive as a first pass: cheap, interpretable, and often good enough for screening or sensitivity. But the review doesn’t oversell them: weird failure-domain geometry, multiple disjoint failure regions, or strong nonlinearity can make “a single most probable failure point” a brittle assumption.</p>
-
-<p><strong>2) Importance sampling is your scalpel — if you can aim it.</strong>  
-The survey walks through adaptive IS, cross-entropy (CE) tuning, directional IS, and (for stochastic dynamics) Girsanov-based changes of measure. The subtext: IS works beautifully when you can learn a good proposal distribution, and it struggles when the failure set is multi-modal or hard to discover. If you’ve ever “improved” Monte Carlo only to discover you aimed at the wrong failure mode, you’ll feel seen.</p>
-
-<p><strong>3) Splitting / Subset Simulation is the workhorse for ugly rare events.</strong>  
-Subset Simulation and cousins get highlighted as particularly practical when failure is rare and geometry is complicated. A detail worth stealing: the typical intermediate conditional probability choice <code>p_0 ≈ 0.1</code>–0.3 shows up again, with literature suggesting <strong><code>p_0 ≈ 0.2</code></strong> is near-optimal for coefficient of variation. That’s the kind of rule-of-thumb engineers actually use.</p>
-
-<p><strong>4) ML surrogates are moving from “speed trick” to “search strategy.”</strong>  
-Surrogate modeling + active learning is framed less as “replace physics with a black box” and more as “spend expensive evaluations only where they change the failure probability estimate.” There’s also a nod to generative models for load simulation — early days, but aligned with the trend we’re seeing: learning realistic extremes without handcrafting distributions.</p>
-
-<p>One thread I’d love to see QE folks borrow more aggressively: <strong>embedding variance reduction into experimental qualification</strong>, not just computation. The review cites prior work estimating probabilities as low as ~<code>5 × 10^{-5}</code> with ~1750 controlled shake-table samples — basically, “design the experiment like an importance sampler.”</p>
-
-<p>The question to sit with this week: <em>In your reliability workflow, are we still treating rare-event estimation as a simulation problem, when it’s really a search-and-allocation problem?</em> The methods that win aren’t just faster — they’re better at finding where failure actually lives.</p><h4>Featured Papers This Week</h4><ul><li><strong>Sharma et al.</strong>: <a href="https://arxiv.org/pdf/2609.26440v1">Engineering safe structures: recent advances in structural reliability modelling</a> <em>(Reliability)</em></li></ul><hr/><p><strong>Explore More:</strong> Visit the <a href="https://huggingface.co/spaces/fmegahed/arxiv_control_charts">QE ArXiv Watch Dashboard</a> to browse all papers with AI summaries, interactive filtering, and paper chat.</p><p style="color: #666; font-size: 0.9em;">This digest is automatically generated every Monday. Questions or feedback? Open an issue on our <a href="https://github.com/fmegahed/arxiv_control_charts">GitHub repository</a>.</p>
 ]]></description>
     </item>
   </channel>

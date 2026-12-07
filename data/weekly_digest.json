@@ -1,99 +1,75 @@
 {
   "metadata": {
-    "generated_at": "2026-11-30T12:06:04Z",
-    "week_start": "2026-11-23",
-    "week_end": "2026-11-30",
+    "generated_at": "2026-12-07T12:05:49Z",
+    "week_start": "2026-11-30",
+    "week_end": "2026-12-07",
     "version": "3.1.0"
   },
   "summary": {
-    "total_papers": 10,
+    "total_papers": 7,
     "papers_by_track": {
-      "spc": 3,
-      "exp_design": 5,
-      "reliability": 2
+      "spc": 0,
+      "exp_design": 7,
+      "reliability": 0
     }
   },
-  "synthesis": "# QE ArXiv Watch Weekly  \n**Week ending November 30, 2026**\n\nA model can be accurate on average and still be badly wrong exactly where you need to make a decision. That’s the uncomfortable lesson from this week’s concrete-release study—and a useful thread running through the papers: better engineering decisions often depend less on clever optimization than on knowing what information your data and models *don’t* provide.\n\n## Designing experiments together—and with imperfect clues\n\nSeveral DOE papers push beyond the idea of one experimenter making one sequence of choices. In **Hedman et al.’s MD-BED**, multiple designers pursue a shared inference goal but act on separate local histories. Train their policies independently, and they can waste budget repeating one another’s work. Joint training improved pooled information in source localization: with three designers and 12 experiments, the reported information lower bound rose from 7.18 to 8.45, while the coordination gap roughly halved. The practical idea is appealing: keep execution decentralized, but optimize the team as a team.\n\nOther work asks how to make each experiment count when the evidence is messy or incomplete. **Shi et al.’s RHOPE** uses LLM-generated proxy outcomes to guide adaptive treatment allocation. Strong proxies reduced regret in a cancer-drug example, but weak proxies made decisions worse than using no proxy. That’s a timely caution for anyone eager to put generated predictions into a test plan: proxy quality and the reliability of its estimated moments matter.\n\nIn materials research, **Sevi et al.** tackle a more structural problem: if training data never include certain combinations of components, those combinations may be unidentifiable from the existing data. A support-informed basis and targeted joint measurements improved prediction over a generic basis; just 20 labels also helped rank which component pairs deserved attention. The important distinction: you can’t optimize your way out of missing support without collecting some of the missing combinations.\n\nTwo further studies extend adaptive design to decisions with higher stakes. **Zhao et al.’s BHARP** learns which treatment-and-patient groups can reasonably borrow information from one another. It sharply reduced incorrect intervention deactivation in homogeneous and sparse-signal simulations, though a fixed borrowing model did better when its additive assumptions were correct. **Kawato et al.** adapt both recruitment and treatment assignment to estimate long-term effects from short-term outcomes plus observational data; their design reduced variance by 13.1% in simulation and supported time-uniform monitoring. Together, these papers make a useful point: adaptation pays when it respects the structure of the problem—not when it merely adds flexibility.\n\n## Reliability: calibration where the decision happens\n\nThe concrete study by **Upadhye et al.** deserves a second look. A Gaussian process had low overall prediction error, yet at its chosen mix it predicted 98.5% compliance when realized compliance was only 72.7%. A weighted conformal release protocol controlled the failure rate, but released in just 14.6% of decisions—and wasn’t best on expected loss. A safety guarantee is valuable, but so is asking whether the policy is useful enough to operate.\n\nFor accelerated reliability testing, **Okodoa et al.** show why sample-size plans should account for prior uncertainty and production-location effects. Resampling historical units suggested 28 units where Bayesian assurance called for 36 or 60. Under the smaller recommendation, assurance was about 83%, not the 90% target. “More data” isn’t the only issue; uncertainty about what the data represent belongs in the plan too.\n\n## Monitoring that explains its alarms\n\nThe monitoring papers lean toward diagnosis, not just detection. **CHASM** filters proposed multivariate change points and identifies which variables or distributional features drove an accepted change; in one comparison, it cut change-count MAPE from 46% to 2%. **Forcina et al.** monitor changing functional relationships and use contribution plots to point toward affected model components. **Bhuniya et al.** detect shifts in image boundaries quickly—but, by design, not intensity changes that leave those boundaries intact.\n\nThat last caveat is a good closing question for any monitoring project: are we watching the feature that actually signals trouble, or simply the feature that’s easiest to chart?",
+  "synthesis": "# QE ArXiv Watch Weekly  \n**Week ending December 7, 2026 · 7 papers**\n\nThe standout result this week is a lab experiment that found its timing again—automatically—after the apparatus shifted. In ultrafast electron diffraction, Klein et al. used Bayesian design to choose measurement delays sequentially. Their amortized method reached a target uncertainty in about 45 measurements, versus roughly 250 for an expert scan, and detected and re-localized a half-picosecond shift without operator intervention. A slower online optimizer tightened uncertainty faster per measurement, but took about 20 seconds to choose each step; the trained network answered in milliseconds. That’s a useful reminder: the best next experiment is valuable only if you can choose it quickly enough to run.\n\nThere’s a broader theme across the week: spend experiments on the decision you need to make, not on collecting information for its own sake. Pelissier et al. take that idea into search problems. Their Joint Root Certification asks whether an initial action still gives access to a near-best outcome, without first identifying the single best continuation. On a protein-design cohort, it used fewer than 4,000 evaluations on average, compared with more than 9,000 for a competing method—and completed all campaigns where the comparator completed 85.7%. The savings were especially striking in a constructed deep search graph. The trade-off is that the guarantees lean on assumptions about the graph and predictive model; a separate validation step uses fresh observations to check against model error.\n\nFor computer experiments, two papers focus on what “good coverage” really means. Ahadi et al. show that familiar geometric design rules can be poor proxies for worst-case prediction uncertainty. Their integer-programming approach can certify the G-criterion for ten-run designs even across enormous categorical spaces, and exposes cases where maximin or minimax choices leave substantial predictive-variance performance on the table. Li et al., meanwhile, train a compact geometric graph network to improve space-filling designs. It beat scrambled Sobol’ designs on most of 2,041 held-out specifications and often improved strong classical designs. These are promising results, though the learned gains are modest in some comparisons and the evaluation is still a finite test suite—not a guarantee for every design problem.\n\nA couple of other papers offer practical ideas for specific workflows. Kirsch et al. address a subtle failure in active learning: approximate model refits can make acquisition scores inconsistent with the predictions they’re supposed to evaluate. Their fix averages those conditional predictions into a self-consistent reference; results improved in several image, gene-screening, and sequential-design tests, but not uniformly. Chang et al.’s F-OMA builds treatment designs around both treatment priorities and structured experimental units. Its R package and unit-aware formulation may be worth a look when units are nested or crossed; simulations were encouraging, but one manifold example favored F-OMA for ordinary least squares and not generalized least squares.\n\nFinally, Uribarri et al. quantify the price of exact feature attributions. For models with interactions limited to order four, ArraySHAP computes exact Shapley values with far fewer evaluations than exhaustive enumeration—and substantially outperformed tested estimators at equal cost when higher-order interactions were present.\n\n**The question to take into next week:** when our experiments are expensive, are we optimizing prediction accuracy—or the decision we’ll actually make with it?",
   "papers": [
     {
-      "id": "2611.37272v1",
-      "title": "MD-BED: Coordinating Multiple Designers in Bayesian Experimental Design",
-      "authors": "Marcel Hedman",
-      "submitted": "2026-11-27",
+      "id": "2612.03137v1",
+      "title": "Bayesian Optimal Experimental Design for Time-zero determination",
+      "authors": "Samuel Klein|Zhe Zhang|Dylan Kennedy|Surjendu Bhattacharyya|Xinxin Cheng|Sharon Philip|Auralee Edelen|Robert Joel England|Daniel Ratner|Ryan Roussel|Sean Gasiorowski|Fuhao Ji",
+      "submitted": "2026-12-02",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.37272v1"
+      "link": "https://arxiv.org/pdf/2612.03137v1"
     },
     {
-      "id": "2611.36790v1",
-      "title": "Bayesian Hierarchical Adaptive Random Partition (BHARP) Model for Factorial Adaptive Platform Trials",
-      "authors": "Xianglin Zhao|Shirin Golchi",
-      "submitted": "2026-11-27",
+      "id": "2612.02877v1",
+      "title": "Certify the decision, not the outcome: Bayesian experimental design on search graphs",
+      "authors": "Aurelien Pelissier",
+      "submitted": "2026-12-01",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.36790v1"
+      "link": "https://arxiv.org/pdf/2612.02877v1"
     },
     {
-      "id": "2611.35497v1",
-      "title": "Releasing Low-Carbon Concrete Mixes on Model Predictions: A Case Study of Miscalibration at the Selected Mix and of Release Protocols with a Guaranteed Failure Rate",
-      "authors": "Neelesh S. Upadhye",
-      "submitted": "2026-11-26",
-      "track": "reliability",
-      "link": "https://arxiv.org/pdf/2611.35497v1"
-    },
-    {
-      "id": "2611.33582v1",
-      "title": "Unsupervised and explainable authorization of change point in multivariate industrial data for trustworthy system and process monitoring",
-      "authors": "Justyna Witulska|Tomasz Barszcz|Agnieszka Wyłomańska|Ireneusz Jabłoński",
-      "submitted": "2026-11-25",
-      "track": "spc",
-      "link": "https://arxiv.org/pdf/2611.33582v1"
-    },
-    {
-      "id": "2611.33767v1",
-      "title": "RHOPE: LLM-Augmented Adaptive Experimental Design with Complex Contextual Information",
-      "authors": "Bowen Shi|Bo Li",
-      "submitted": "2026-11-25",
+      "id": "2612.02634v1",
+      "title": "Exact Evaluation and Optimization of the G-Criterion for Categorical Experimental Design: An Integer Programming Approach",
+      "authors": "Pouya Ahadi|Kamran Paynabar",
+      "submitted": "2026-12-01",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.33767v1"
+      "link": "https://arxiv.org/pdf/2612.02634v1"
     },
     {
-      "id": "2611.35141v1",
-      "title": "Bayesian assurance for sample size determination in accelerated reliability demonstration testing with location effects",
-      "authors": "Juliana Ruth Okodoa|Kiran Prajapat|Aleksandra Svalova|Kevin J. Wilson",
-      "submitted": "2026-11-25",
-      "track": "reliability",
-      "link": "https://arxiv.org/pdf/2611.35141v1"
-    },
-    {
-      "id": "2611.32936v1",
-      "title": "Statistical Process Monitoring of Functional Linear Models",
-      "authors": "Davide Forcina|Antonio Lepore|Kamran Paynabar",
-      "submitted": "2026-11-24",
-      "track": "spc",
-      "link": "https://arxiv.org/pdf/2611.32936v1"
-    },
-    {
-      "id": "2611.30700v1",
-      "title": "Sequential Monitoring of Image Streams Using Energy Statistics",
-      "authors": "Shreetama Bhuniya|Sourav De|Anik Roy|Partha Sarathi Mukherjee",
-      "submitted": "2026-11-23",
-      "track": "spc",
-      "link": "https://arxiv.org/pdf/2611.30700v1"
-    },
-    {
-      "id": "2611.30595v1",
-      "title": "Adaptive experiments with observational data: Efficient experimental design and asymptotic time-uniform inference for long-term treatment effects",
-      "authors": "Kentaro Kawato",
-      "submitted": "2026-11-23",
+      "id": "2612.01381v1",
+      "title": "Self-Consistent Mixture Marginals for Lookahead Active Learning and Experimental Design",
+      "authors": "Andreas Kirsch",
+      "submitted": "2026-12-01",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.30595v1"
+      "link": "https://arxiv.org/pdf/2612.01381v1"
     },
     {
-      "id": "2611.30070v1",
-      "title": "Stable but Hidden: Identifiability and Experimental Design under Missing Compositional Support",
-      "authors": "Harry Sevi|Joonatan E. M. Laulainen",
-      "submitted": "2026-11-23",
+      "id": "2612.00325v1",
+      "title": "The Price of Exact Shapley Values: Lower Bounds by Interaction Order, Deterministic Rules, and ArraySHAP",
+      "authors": "Gonzalo Uribarri|Antonis Matakos",
+      "submitted": "2026-11-30",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2611.30070v1"
+      "link": "https://arxiv.org/pdf/2612.00325v1"
+    },
+    {
+      "id": "2611.40955v1",
+      "title": "Filtration-Based Orthogonalized Moment Aberration for General Treatment Designs with Structured Experimental Units",
+      "authors": "Ming-Chung Chang|Yun-Hsuan Lien|Che-Shi Lee",
+      "submitted": "2026-11-30",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.40955v1"
+    },
+    {
+      "id": "2611.40551v1",
+      "title": "Equivariant Geometric Graph Operators for Incremental and Generalizable Minimax Space-Filling Design",
+      "authors": "Zhaohui Li",
+      "submitted": "2026-11-30",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.40551v1"
     }
   ]
 }

@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-07T12:05:49Z",
+    "week_start": "2026-11-30",
+    "week_end": "2026-12-07",
+    "version": "3.1.0"
+  },
+  "summary": {
+    "total_papers": 7,
+    "papers_by_track": {
+      "spc": 0,
+      "exp_design": 7,
+      "reliability": 0
+    }
+  },
+  "synthesis": "# QE ArXiv Watch Weekly  \n**Week ending December 7, 2026 · 7 papers**\n\nThe standout result this week is a lab experiment that found its timing again—automatically—after the apparatus shifted. In ultrafast electron diffraction, Klein et al. used Bayesian design to choose measurement delays sequentially. Their amortized method reached a target uncertainty in about 45 measurements, versus roughly 250 for an expert scan, and detected and re-localized a half-picosecond shift without operator intervention. A slower online optimizer tightened uncertainty faster per measurement, but took about 20 seconds to choose each step; the trained network answered in milliseconds. That’s a useful reminder: the best next experiment is valuable only if you can choose it quickly enough to run.\n\nThere’s a broader theme across the week: spend experiments on the decision you need to make, not on collecting information for its own sake. Pelissier et al. take that idea into search problems. Their Joint Root Certification asks whether an initial action still gives access to a near-best outcome, without first identifying the single best continuation. On a protein-design cohort, it used fewer than 4,000 evaluations on average, compared with more than 9,000 for a competing method—and completed all campaigns where the comparator completed 85.7%. The savings were especially striking in a constructed deep search graph. The trade-off is that the guarantees lean on assumptions about the graph and predictive model; a separate validation step uses fresh observations to check against model error.\n\nFor computer experiments, two papers focus on what “good coverage” really means. Ahadi et al. show that familiar geometric design rules can be poor proxies for worst-case prediction uncertainty. Their integer-programming approach can certify the G-criterion for ten-run designs even across enormous categorical spaces, and exposes cases where maximin or minimax choices leave substantial predictive-variance performance on the table. Li et al., meanwhile, train a compact geometric graph network to improve space-filling designs. It beat scrambled Sobol’ designs on most of 2,041 held-out specifications and often improved strong classical designs. These are promising results, though the learned gains are modest in some comparisons and the evaluation is still a finite test suite—not a guarantee for every design problem.\n\nA couple of other papers offer practical ideas for specific workflows. Kirsch et al. address a subtle failure in active learning: approximate model refits can make acquisition scores inconsistent with the predictions they’re supposed to evaluate. Their fix averages those conditional predictions into a self-consistent reference; results improved in several image, gene-screening, and sequential-design tests, but not uniformly. Chang et al.’s F-OMA builds treatment designs around both treatment priorities and structured experimental units. Its R package and unit-aware formulation may be worth a look when units are nested or crossed; simulations were encouraging, but one manifold example favored F-OMA for ordinary least squares and not generalized least squares.\n\nFinally, Uribarri et al. quantify the price of exact feature attributions. For models with interactions limited to order four, ArraySHAP computes exact Shapley values with far fewer evaluations than exhaustive enumeration—and substantially outperformed tested estimators at equal cost when higher-order interactions were present.\n\n**The question to take into next week:** when our experiments are expensive, are we optimizing prediction accuracy—or the decision we’ll actually make with it?",
+  "papers": [
+    {
+      "id": "2612.03137v1",
+      "title": "Bayesian Optimal Experimental Design for Time-zero determination",
+      "authors": "Samuel Klein|Zhe Zhang|Dylan Kennedy|Surjendu Bhattacharyya|Xinxin Cheng|Sharon Philip|Auralee Edelen|Robert Joel England|Daniel Ratner|Ryan Roussel|Sean Gasiorowski|Fuhao Ji",
+      "submitted": "2026-12-02",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.03137v1"
+    },
+    {
+      "id": "2612.02877v1",
+      "title": "Certify the decision, not the outcome: Bayesian experimental design on search graphs",
+      "authors": "Aurelien Pelissier",
+      "submitted": "2026-12-01",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.02877v1"
+    },
+    {
+      "id": "2612.02634v1",
+      "title": "Exact Evaluation and Optimization of the G-Criterion for Categorical Experimental Design: An Integer Programming Approach",
+      "authors": "Pouya Ahadi|Kamran Paynabar",
+      "submitted": "2026-12-01",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.02634v1"
+    },
+    {
+      "id": "2612.01381v1",
+      "title": "Self-Consistent Mixture Marginals for Lookahead Active Learning and Experimental Design",
+      "authors": "Andreas Kirsch",
+      "submitted": "2026-12-01",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.01381v1"
+    },
+    {
+      "id": "2612.00325v1",
+      "title": "The Price of Exact Shapley Values: Lower Bounds by Interaction Order, Deterministic Rules, and ArraySHAP",
+      "authors": "Gonzalo Uribarri|Antonis Matakos",
+      "submitted": "2026-11-30",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.00325v1"
+    },
+    {
+      "id": "2611.40955v1",
+      "title": "Filtration-Based Orthogonalized Moment Aberration for General Treatment Designs with Structured Experimental Units",
+      "authors": "Ming-Chung Chang|Yun-Hsuan Lien|Che-Shi Lee",
+      "submitted": "2026-11-30",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.40955v1"
+    },
+    {
+      "id": "2611.40551v1",
+      "title": "Equivariant Geometric Graph Operators for Incremental and Generalizable Minimax Space-Filling Design",
+      "authors": "Zhaohui Li",
+      "submitted": "2026-11-30",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2611.40551v1"
+    }
+  ],
+  "rss_item": "    <item>\n      <title>QE ArXiv Watch: Week of November 30 - December 07, 2026<\/title>\n      <link>https://huggingface.co/spaces/fmegahed/arxiv_control_charts<\/link>\n      <guid isPermaLink=\"false\">qe-weekly-2026-12-07<\/guid>\n      <pubDate>Mon, 07 Dec 2026 12:05:49 +0000<\/pubDate>\n      <description><![CDATA[\n<p># QE ArXiv Watch Weekly  \n<strong>Week ending December 7, 2026 · 7 papers<\/strong><\/p>\n\n<p>The standout result this week is a lab experiment that found its timing again—automatically—after the apparatus shifted. In ultrafast electron diffraction, Klein et al. used Bayesian design to choose measurement delays sequentially. Their amortized method reached a target uncertainty in about 45 measurements, versus roughly 250 for an expert scan, and detected and re-localized a half-picosecond shift without operator intervention. A slower online optimizer tightened uncertainty faster per measurement, but took about 20 seconds to choose each step; the trained network answered in milliseconds. That’s a useful reminder: the best next experiment is valuable only if you can choose it quickly enough to run.<\/p>\n\n<p>There’s a broader theme across the week: spend experiments on the decision you need to make, not on collecting information for its own sake. Pelissier et al. take that idea into search problems. Their Joint Root Certification asks whether an initial action still gives access to a near-best outcome, without first identifying the single best continuation. On a protein-design cohort, it used fewer than 4,000 evaluations on average, compared with more than 9,000 for a competing method—and completed all campaigns where the comparator completed 85.7%. The savings were especially striking in a constructed deep search graph. The trade-off is that the guarantees lean on assumptions about the graph and predictive model; a separate validation step uses fresh observations to check against model error.<\/p>\n\n<p>For computer experiments, two papers focus on what “good coverage” really means. Ahadi et al. show that familiar geometric design rules can be poor proxies for worst-case prediction uncertainty. Their integer-programming approach can certify the G-criterion for ten-run designs even across enormous categorical spaces, and exposes cases where maximin or minimax choices leave substantial predictive-variance performance on the table. Li et al., meanwhile, train a compact geometric graph network to improve space-filling designs. It beat scrambled Sobol’ designs on most of 2,041 held-out specifications and often improved strong classical designs. These are promising results, though the learned gains are modest in some comparisons and the evaluation is still a finite test suite—not a guarantee for every design problem.<\/p>\n\n<p>A couple of other papers offer practical ideas for specific workflows. Kirsch et al. address a subtle failure in active learning: approximate model refits can make acquisition scores inconsistent with the predictions they’re supposed to evaluate. Their fix averages those conditional predictions into a self-consistent reference; results improved in several image, gene-screening, and sequential-design tests, but not uniformly. Chang et al.’s F-OMA builds treatment designs around both treatment priorities and structured experimental units. Its R package and unit-aware formulation may be worth a look when units are nested or crossed; simulations were encouraging, but one manifold example favored F-OMA for ordinary least squares and not generalized least squares.<\/p>\n\n<p>Finally, Uribarri et al. quantify the price of exact feature attributions. For models with interactions limited to order four, ArraySHAP computes exact Shapley values with far fewer evaluations than exhaustive enumeration—and substantially outperformed tested estimators at equal cost when higher-order interactions were present.<\/p>\n\n<p><strong>The question to take into next week:<\/strong> when our experiments are expensive, are we optimizing prediction accuracy—or the decision we’ll actually make with it?<\/p><h4>Featured Papers This Week<\/h4><ul><li><strong>Klein et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.03137v1\">Bayesian Optimal Experimental Design for Time-zero determination<\/a> <em>(DOE)<\/em><\/li><li><strong>Pelissier et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.02877v1\">Certify the decision, not the outcome: Bayesian experimental design on search graphs<\/a> <em>(DOE)<\/em><\/li><li><strong>Ahadi et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.02634v1\">Exact Evaluation and Optimization of the G-Criterion for Categorical Experimental Design: An Integer Programming Approach<\/a> <em>(DOE)<\/em><\/li><li><strong>Kirsch et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.01381v1\">Self-Consistent Mixture Marginals for Lookahead Active Learning and Experimental Design<\/a> <em>(DOE)<\/em><\/li><li><strong>Uribarri et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.00325v1\">The Price of Exact Shapley Values: Lower Bounds by Interaction Order, Deterministic Rules, and ArraySHAP<\/a> <em>(DOE)<\/em><\/li><li><strong>Chang et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.40955v1\">Filtration-Based Orthogonalized Moment Aberration for General Treatment Designs with Structured Experimental Units<\/a> <em>(DOE)<\/em><\/li><li><strong>Li et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2611.40551v1\">Equivariant Geometric Graph Operators for Incremental and Generalizable Minimax Space-Filling Design<\/a> <em>(DOE)<\/em><\/li><\/ul><hr/><p><strong>Explore More:<\/strong> Visit the <a href=\"https://huggingface.co/spaces/fmegahed/arxiv_control_charts\">QE ArXiv Watch Dashboard<\/a> to browse all papers with AI summaries, interactive filtering, and paper chat.<\/p><p style=\"color: #666; font-size: 0.9em;\">This digest is automatically generated every Monday. Questions or feedback? Open an issue on our <a href=\"https://github.com/fmegahed/arxiv_control_charts\">GitHub repository<\/a>.<\/p>\n]]><\/description>\n    <\/item>"
+}
