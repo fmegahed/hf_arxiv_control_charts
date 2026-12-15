@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-15T09:14:58Z",
+    "week_start": "2026-12-08",
+    "week_end": "2026-12-15",
+    "version": "3.1.0"
+  },
+  "summary": {
+    "total_papers": 9,
+    "papers_by_track": {
+      "spc": 1,
+      "exp_design": 6,
+      "reliability": 2
+    }
+  },
+  "synthesis": "# QE ArXiv Watch Weekly  \n*Week ending December 15, 2026*\n\n## The best experiment may be the one that knows what it doesn’t know\n\nA useful thread runs through this week’s design papers: choosing where to measure is not just about finding the best outcome. It’s also about deciding what you’ll be able to learn when the results arrive.\n\nThat tension shows up in two very different settings. Wang et al.’s Bayesian Optimization Layer (BOL) chooses batches of experiments without waiting for earlier results in the batch. Rather than repeatedly rebuilding a joint acquisition problem, it samples candidate rankings from a lightweight model and increases decision uncertainty with batch depth. The payoff is striking: on a gene-screen benchmark, one BOL variant took 0.63 seconds per round, versus about 17.5 minutes for a joint expected-improvement method using the same surrogate. Performance was competitive, too. If your lab or production process runs many tests in parallel, this looks like a practical way to spend less time planning and more time learning.\n\nWang et al.’s separate work on online experimental design asks a harder question: how do we choose treatments that both perform well and let us estimate policy differences? Their KL-regularized bandit methods enforce minimum sampling, protecting inference from the temptation to allocate everything to the apparent winner. The trade-off is familiar to anyone who has run a process trial: exploitation can improve the immediate result while leaving us with too little information to trust the comparison.\n\nSeveral other contributions sharpen the “where should we measure?” question. Dette et al. show that, for separable spatio-temporal covariance models without measurement error, optimal designs can be assembled from separate spatial and temporal designs. In their ocean-temperature example, the optimized design especially improved prediction in one of the two regions—an encouraging reminder that a space-filling grid isn’t automatically the best design for prediction. Prus et al. take a related calibration perspective, placing ophthalmology measurements on four carefully weighted radii to narrow reference bands. The example is concrete, though it doesn’t quantify the gain over the existing grid.\n\nFor software and systems testing, two combinatorial-design results offer a more structural kind of coverage. Shokri et al. extend a classic orthogonal-array construction to produce covering arrays, improving reported upper bounds across many settings—especially at higher strengths. Lu et al. settle an existence question for resolvable strength-three, six-column orthogonal arrays at every odd order of at least five. These are theoretical advances, not field trials, but better constructions can mean fewer tests while preserving the combinations we need to cover.\n\n## Monitoring and reliability: averages can hide the trouble\n\nMorais et al. revisit a deceptively familiar tool: the three-sigma np-chart. Its in-control average run length can vary substantially with the target fraction, and it may be slower to detect some process shifts than to generate a false alarm. Their randomized, ARL-unbiased alternative aims for its longest run length at the target and shorter run lengths away from it. Worth a look if you monitor fixed-size defect counts and rely on nominal three-sigma behavior.\n\nIn reliability, Lee et al. make a useful distinction between matching a system’s terminal reliability and matching its damage path. Different structural configurations can hit the same target reliability yet behave quite differently before collapse; even idealized ductility didn’t protect the modeled design under sufficient eccentric loading.\n\nAnd Malyi et al. show what finer-grained failure data can reveal. By linking maintenance records with turbine telemetry and topology across 280 turbines, they found that event-rate leaders and downtime-burden leaders barely overlapped. The practical question for next week: are we prioritizing failures because they happen often—or because they cost us the most?",
+  "papers": [
+    {
+      "id": "2612.20554v1",
+      "title": "Orthogonal arrays OA$(3,6,v)$ exist for all odd $v \\ge 5$",
+      "authors": "Xiao-Nan Lu",
+      "submitted": "2026-12-13",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.20554v1"
+    },
+    {
+      "id": "2612.18789v1",
+      "title": "The $np$-Chart with 3-$σ$ Limits and the ARL-Unbiased $np$-Chart Revisited",
+      "authors": "Manuel Cabral Morais|Philipp Wittenberg|Camila Jeppesen Cruz",
+      "submitted": "2026-12-11",
+      "track": "spc",
+      "link": "https://arxiv.org/pdf/2612.18789v1"
+    },
+    {
+      "id": "2612.18909v1",
+      "title": "Traveling Light: A Bayesian Optimization Layer for Parallel Experimental Design",
+      "authors": "Shengbo Wang|Ke Li",
+      "submitted": "2026-12-11",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.18909v1"
+    },
+    {
+      "id": "2612.18554v1",
+      "title": "Optimal Design for Confidence and Reference Bands in Linear Mixed Models with application to a calibration experiment in ophthalmology",
+      "authors": "Maryna Prus|Lenka Filová|Rainer Schwabe",
+      "submitted": "2026-12-11",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.18554v1"
+    },
+    {
+      "id": "2612.18430v1",
+      "title": "Optimal Sampling Designs for Spatio-Temporal Prediction",
+      "authors": "Holger Dette|Robin Solinus",
+      "submitted": "2026-12-11",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.18430v1"
+    },
+    {
+      "id": "2612.17235v1",
+      "title": "Reliability-based redundancy factor and cascade dynamics in structural system reliability",
+      "authors": "Dongkyu Lee|Marco Broccardo",
+      "submitted": "2026-12-10",
+      "track": "reliability",
+      "link": "https://arxiv.org/pdf/2612.17235v1"
+    },
+    {
+      "id": "2612.15106v1",
+      "title": "Covering Perfect Hash Families from a Generalization of Bush's Orthogonal Array Construction",
+      "authors": "Kianoosh Shokri|Lucia Moura|Brett Stevens",
+      "submitted": "2026-12-09",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.15106v1"
+    },
+    {
+      "id": "2612.14199v1",
+      "title": "Regret, Regularization, and Inference: A Three-Dimensional Trade-off in Online Experimental Design",
+      "authors": "Zichen Wang|Zhiheng Zhang",
+      "submitted": "2026-12-09",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.14199v1"
+    },
+    {
+      "id": "2612.15035v1",
+      "title": "Fine-Grained Wind Turbine Reliability Analytics and a Quantitative FMEA Foundation Enabled by Corroborating Semantically Structured Maintenance Records with SCADA Data",
+      "authors": "Max Malyi|Jonathan Shek|Alasdair McDonald|Andre Biscaya",
+      "submitted": "2026-12-09",
+      "track": "reliability",
+      "link": "https://arxiv.org/pdf/2612.15035v1"
+    }
+  ],
+  "rss_item": "    <item>\n      <title>QE ArXiv Watch: Week of December 08 - December 15, 2026<\/title>\n      <link>https://huggingface.co/spaces/fmegahed/arxiv_control_charts<\/link>\n      <guid isPermaLink=\"false\">qe-weekly-2026-12-15<\/guid>\n      <pubDate>Tue, 15 Dec 2026 09:14:58 +0000<\/pubDate>\n      <description><![CDATA[\n<p># QE ArXiv Watch Weekly  \n<em>Week ending December 15, 2026<\/em><\/p>\n\n<h3>The best experiment may be the one that knows what it doesn’t know<\/h3>\n\n<p>A useful thread runs through this week’s design papers: choosing where to measure is not just about finding the best outcome. It’s also about deciding what you’ll be able to learn when the results arrive.<\/p>\n\n<p>That tension shows up in two very different settings. Wang et al.’s Bayesian Optimization Layer (BOL) chooses batches of experiments without waiting for earlier results in the batch. Rather than repeatedly rebuilding a joint acquisition problem, it samples candidate rankings from a lightweight model and increases decision uncertainty with batch depth. The payoff is striking: on a gene-screen benchmark, one BOL variant took 0.63 seconds per round, versus about 17.5 minutes for a joint expected-improvement method using the same surrogate. Performance was competitive, too. If your lab or production process runs many tests in parallel, this looks like a practical way to spend less time planning and more time learning.<\/p>\n\n<p>Wang et al.’s separate work on online experimental design asks a harder question: how do we choose treatments that both perform well and let us estimate policy differences? Their KL-regularized bandit methods enforce minimum sampling, protecting inference from the temptation to allocate everything to the apparent winner. The trade-off is familiar to anyone who has run a process trial: exploitation can improve the immediate result while leaving us with too little information to trust the comparison.<\/p>\n\n<p>Several other contributions sharpen the “where should we measure?” question. Dette et al. show that, for separable spatio-temporal covariance models without measurement error, optimal designs can be assembled from separate spatial and temporal designs. In their ocean-temperature example, the optimized design especially improved prediction in one of the two regions—an encouraging reminder that a space-filling grid isn’t automatically the best design for prediction. Prus et al. take a related calibration perspective, placing ophthalmology measurements on four carefully weighted radii to narrow reference bands. The example is concrete, though it doesn’t quantify the gain over the existing grid.<\/p>\n\n<p>For software and systems testing, two combinatorial-design results offer a more structural kind of coverage. Shokri et al. extend a classic orthogonal-array construction to produce covering arrays, improving reported upper bounds across many settings—especially at higher strengths. Lu et al. settle an existence question for resolvable strength-three, six-column orthogonal arrays at every odd order of at least five. These are theoretical advances, not field trials, but better constructions can mean fewer tests while preserving the combinations we need to cover.<\/p>\n\n<h3>Monitoring and reliability: averages can hide the trouble<\/h3>\n\n<p>Morais et al. revisit a deceptively familiar tool: the three-sigma np-chart. Its in-control average run length can vary substantially with the target fraction, and it may be slower to detect some process shifts than to generate a false alarm. Their randomized, ARL-unbiased alternative aims for its longest run length at the target and shorter run lengths away from it. Worth a look if you monitor fixed-size defect counts and rely on nominal three-sigma behavior.<\/p>\n\n<p>In reliability, Lee et al. make a useful distinction between matching a system’s terminal reliability and matching its damage path. Different structural configurations can hit the same target reliability yet behave quite differently before collapse; even idealized ductility didn’t protect the modeled design under sufficient eccentric loading.<\/p>\n\n<p>And Malyi et al. show what finer-grained failure data can reveal. By linking maintenance records with turbine telemetry and topology across 280 turbines, they found that event-rate leaders and downtime-burden leaders barely overlapped. The practical question for next week: are we prioritizing failures because they happen often—or because they cost us the most?<\/p><h4>Featured Papers This Week<\/h4><ul><li><strong>Lu et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.20554v1\">Orthogonal arrays OA$(3,6,v)$ exist for all odd $v \\ge 5$<\/a> <em>(DOE)<\/em><\/li><li><strong>Morais et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.18789v1\">The $np$-Chart with 3-$σ$ Limits and the ARL-Unbiased $np$-Chart Revisited<\/a> <em>(SPM)<\/em><\/li><li><strong>Wang et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.18909v1\">Traveling Light: A Bayesian Optimization Layer for Parallel Experimental Design<\/a> <em>(DOE)<\/em><\/li><li><strong>Prus et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.18554v1\">Optimal Design for Confidence and Reference Bands in Linear Mixed Models with application to a calibration experiment in ophthalmology<\/a> <em>(DOE)<\/em><\/li><li><strong>Dette et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.18430v1\">Optimal Sampling Designs for Spatio-Temporal Prediction<\/a> <em>(DOE)<\/em><\/li><li><strong>Lee et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.17235v1\">Reliability-based redundancy factor and cascade dynamics in structural system reliability<\/a> <em>(Reliability)<\/em><\/li><li><strong>Shokri et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.15106v1\">Covering Perfect Hash Families from a Generalization of Bush&apos;s Orthogonal Array Construction<\/a> <em>(DOE)<\/em><\/li><li><strong>Wang et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.14199v1\">Regret, Regularization, and Inference: A Three-Dimensional Trade-off in Online Experimental Design<\/a> <em>(DOE)<\/em><\/li><\/ul><hr/><p><strong>Explore More:<\/strong> Visit the <a href=\"https://huggingface.co/spaces/fmegahed/arxiv_control_charts\">QE ArXiv Watch Dashboard<\/a> to browse all papers with AI summaries, interactive filtering, and paper chat.<\/p><p style=\"color: #666; font-size: 0.9em;\">This digest is automatically generated every Monday. Questions or feedback? Open an issue on our <a href=\"https://github.com/fmegahed/arxiv_control_charts\">GitHub repository<\/a>.<\/p>\n]]><\/description>\n    <\/item>"
+}
