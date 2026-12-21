@@ -1,91 +1,67 @@
 {
   "metadata": {
-    "generated_at": "2026-12-15T09:14:58Z",
-    "week_start": "2026-12-08",
-    "week_end": "2026-12-15",
+    "generated_at": "2026-12-21T20:39:37Z",
+    "week_start": "2026-12-14",
+    "week_end": "2026-12-21",
     "version": "3.1.0"
   },
   "summary": {
-    "total_papers": 9,
+    "total_papers": 6,
     "papers_by_track": {
       "spc": 1,
-      "exp_design": 6,
-      "reliability": 2
+      "exp_design": 5,
+      "reliability": 0
     }
   },
-  "synthesis": "# QE ArXiv Watch Weekly  \n*Week ending December 15, 2026*\n\n## The best experiment may be the one that knows what it doesn’t know\n\nA useful thread runs through this week’s design papers: choosing where to measure is not just about finding the best outcome. It’s also about deciding what you’ll be able to learn when the results arrive.\n\nThat tension shows up in two very different settings. Wang et al.’s Bayesian Optimization Layer (BOL) chooses batches of experiments without waiting for earlier results in the batch. Rather than repeatedly rebuilding a joint acquisition problem, it samples candidate rankings from a lightweight model and increases decision uncertainty with batch depth. The payoff is striking: on a gene-screen benchmark, one BOL variant took 0.63 seconds per round, versus about 17.5 minutes for a joint expected-improvement method using the same surrogate. Performance was competitive, too. If your lab or production process runs many tests in parallel, this looks like a practical way to spend less time planning and more time learning.\n\nWang et al.’s separate work on online experimental design asks a harder question: how do we choose treatments that both perform well and let us estimate policy differences? Their KL-regularized bandit methods enforce minimum sampling, protecting inference from the temptation to allocate everything to the apparent winner. The trade-off is familiar to anyone who has run a process trial: exploitation can improve the immediate result while leaving us with too little information to trust the comparison.\n\nSeveral other contributions sharpen the “where should we measure?” question. Dette et al. show that, for separable spatio-temporal covariance models without measurement error, optimal designs can be assembled from separate spatial and temporal designs. In their ocean-temperature example, the optimized design especially improved prediction in one of the two regions—an encouraging reminder that a space-filling grid isn’t automatically the best design for prediction. Prus et al. take a related calibration perspective, placing ophthalmology measurements on four carefully weighted radii to narrow reference bands. The example is concrete, though it doesn’t quantify the gain over the existing grid.\n\nFor software and systems testing, two combinatorial-design results offer a more structural kind of coverage. Shokri et al. extend a classic orthogonal-array construction to produce covering arrays, improving reported upper bounds across many settings—especially at higher strengths. Lu et al. settle an existence question for resolvable strength-three, six-column orthogonal arrays at every odd order of at least five. These are theoretical advances, not field trials, but better constructions can mean fewer tests while preserving the combinations we need to cover.\n\n## Monitoring and reliability: averages can hide the trouble\n\nMorais et al. revisit a deceptively familiar tool: the three-sigma np-chart. Its in-control average run length can vary substantially with the target fraction, and it may be slower to detect some process shifts than to generate a false alarm. Their randomized, ARL-unbiased alternative aims for its longest run length at the target and shorter run lengths away from it. Worth a look if you monitor fixed-size defect counts and rely on nominal three-sigma behavior.\n\nIn reliability, Lee et al. make a useful distinction between matching a system’s terminal reliability and matching its damage path. Different structural configurations can hit the same target reliability yet behave quite differently before collapse; even idealized ductility didn’t protect the modeled design under sufficient eccentric loading.\n\nAnd Malyi et al. show what finer-grained failure data can reveal. By linking maintenance records with turbine telemetry and topology across 280 turbines, they found that event-rate leaders and downtime-burden leaders barely overlapped. The practical question for next week: are we prioritizing failures because they happen often—or because they cost us the most?",
+  "synthesis": "# QE ArXiv Watch Weekly\n**Week ending December 21, 2026**\n\nWhat if your process monitoring could catch a change in how sensors *depend on one another*—without taking 37 minutes to check a million-point reference set? That’s the striking practical result this week: a projected energy-distance chart cut update time from about 2.2 seconds to 14.7 milliseconds on MetroPT-3, while staying close to the exact method’s performance. For quality teams watching many correlated signals, that’s a result worth a closer look.\n\nNi et al.’s chart compares the joint distribution of a current window with a Phase I reference. That matters because a process can go wrong even when every sensor’s individual distribution looks normal: the relationships between sensors may have shifted. The method uses projected energy distances and cached random rotations to keep the computation manageable. On one benchmark, it was within 5.5% of the exact chart’s performance across 20 faults. One caveat: their approximate control-limit calibration undershot a target average run length of 50, realizing about 43 in a simulation. If you need a specific false-alarm rate, validate the calibration on your own process rather than treating the suggested correction as universal.\n\nThe DOE papers keep returning to a useful question: **how much should we trust a design rule before checking it on our problem?** Wang et al. put 20 sampling-and-surrogate combinations through 34 physics-grounded engineering cases. Rankings carried over well from matched analytical benchmarks, but a budget of ten samples per input dimension often wasn’t enough to meet the prediction-accuracy target—especially when judging the worst output rather than the average. Space-filling designs with Gaussian processes look like sensible starting points, not a substitute for case-specific accuracy and failure-probability checks.\n\nWäsche et al. bring that same practical caution to sequential experiments. In nonlinear ODE models, their profile-likelihood designs choose measurement times where predictions differ most across plausible parameter values. Those designs reduced parameter uncertainty in some settings, but were less likely to trigger early stopping during the sequence in weak-effect simulations. That’s a reminder that “learn the parameters fastest” and “reach a decision quickly” are related, but not identical, goals.\n\nTwo papers offer useful design tools for more specialized settings. Chavez et al. optimize incentives and participant allocation when treatment take-up is voluntary and effects are only partially identified. In their Ghana water-filter example, optimized prices cut a worst-case interval criterion by 51–54% for one target, compared with the original three-price design. If your study faces both arm costs and genuine uncertainty about what can be identified, this is a more tailored alternative to simply spreading incentives evenly.\n\nFor dependent time-to-event outcomes, Idais et al. find that equal allocation is surprisingly robust: in a two-arm example it retained 99.65% of optimal D-efficiency. Dose choice mattered more. And for multi-fidelity computer experiments, Niu et al. provide new constructions of nested orthogonal arrays—designs with a smaller, embedded experiment inside a larger one. It’s a technical contribution, but potentially useful when you want low- and high-fidelity runs to remain balanced and comparable.\n\nThe thread connecting the week: good designs save effort, but only if they optimize the thing you actually need—decision speed, prediction accuracy, uncertainty bounds, or detection. Which of those is the binding constraint in your next experiment?",
   "papers": [
     {
-      "id": "2612.20554v1",
-      "title": "Orthogonal arrays OA$(3,6,v)$ exist for all odd $v \\ge 5$",
-      "authors": "Xiao-Nan Lu",
-      "submitted": "2026-12-13",
+      "id": "2612.31013v1",
+      "title": "Profile likelihood-based sequential design with early stopping for measurement times in nonlinear differential equation models",
+      "authors": "Julian Wäsche|Christiane Fuchs",
+      "submitted": "2026-12-18",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2612.20554v1"
+      "link": "https://arxiv.org/pdf/2612.31013v1"
     },
     {
-      "id": "2612.18789v1",
-      "title": "The $np$-Chart with 3-$σ$ Limits and the ARL-Unbiased $np$-Chart Revisited",
-      "authors": "Manuel Cabral Morais|Philipp Wittenberg|Camila Jeppesen Cruz",
-      "submitted": "2026-12-11",
+      "id": "2612.28262v1",
+      "title": "Benchmarking design-of-experiments guidance in physics-grounded engineering simulations",
+      "authors": "Binglin Wang|Shaoxiong Cai|Junbo Zhang|Xiaojun Duan|Yongdao Zhou|Fasheng Sun|Zhaohui Li|Jianguo Sun",
+      "submitted": "2026-12-17",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.28262v1"
+    },
+    {
+      "id": "2612.27973v1",
+      "title": "Designing Encouragement Experiments under Partial Identification",
+      "authors": "Carlos Chavez",
+      "submitted": "2026-12-17",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.27973v1"
+    },
+    {
+      "id": "2612.27589v1",
+      "title": "Energy-Distance Monitoring at Logarithmic Cost in the Reference Size",
+      "authors": "Xuelei Sherry Ni|Xiaoming Huo",
+      "submitted": "2026-12-16",
       "track": "spc",
-      "link": "https://arxiv.org/pdf/2612.18789v1"
+      "link": "https://arxiv.org/pdf/2612.27589v1"
     },
     {
-      "id": "2612.18909v1",
-      "title": "Traveling Light: A Bayesian Optimization Layer for Parallel Experimental Design",
-      "authors": "Shengbo Wang|Ke Li",
-      "submitted": "2026-12-11",
+      "id": "2612.25934v1",
+      "title": "New results on nested orthogonal arrays",
+      "authors": "Xiaodong Niu|Jianguo Lei|Zihong Tian",
+      "submitted": "2026-12-16",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2612.18909v1"
+      "link": "https://arxiv.org/pdf/2612.25934v1"
     },
     {
-      "id": "2612.18554v1",
-      "title": "Optimal Design for Confidence and Reference Bands in Linear Mixed Models with application to a calibration experiment in ophthalmology",
-      "authors": "Maryna Prus|Lenka Filová|Rainer Schwabe",
-      "submitted": "2026-12-11",
+      "id": "2612.22855v1",
+      "title": "Optimal treatment allocation in clinical trials with two time-to-event endpoints under type I censoring",
+      "authors": "Osama Idais|Eric Nyarko",
+      "submitted": "2026-12-14",
       "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2612.18554v1"
-    },
-    {
-      "id": "2612.18430v1",
-      "title": "Optimal Sampling Designs for Spatio-Temporal Prediction",
-      "authors": "Holger Dette|Robin Solinus",
-      "submitted": "2026-12-11",
-      "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2612.18430v1"
-    },
-    {
-      "id": "2612.17235v1",
-      "title": "Reliability-based redundancy factor and cascade dynamics in structural system reliability",
-      "authors": "Dongkyu Lee|Marco Broccardo",
-      "submitted": "2026-12-10",
-      "track": "reliability",
-      "link": "https://arxiv.org/pdf/2612.17235v1"
-    },
-    {
-      "id": "2612.15106v1",
-      "title": "Covering Perfect Hash Families from a Generalization of Bush's Orthogonal Array Construction",
-      "authors": "Kianoosh Shokri|Lucia Moura|Brett Stevens",
-      "submitted": "2026-12-09",
-      "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2612.15106v1"
-    },
-    {
-      "id": "2612.14199v1",
-      "title": "Regret, Regularization, and Inference: A Three-Dimensional Trade-off in Online Experimental Design",
-      "authors": "Zichen Wang|Zhiheng Zhang",
-      "submitted": "2026-12-09",
-      "track": "exp_design",
-      "link": "https://arxiv.org/pdf/2612.14199v1"
-    },
-    {
-      "id": "2612.15035v1",
-      "title": "Fine-Grained Wind Turbine Reliability Analytics and a Quantitative FMEA Foundation Enabled by Corroborating Semantically Structured Maintenance Records with SCADA Data",
-      "authors": "Max Malyi|Jonathan Shek|Alasdair McDonald|Andre Biscaya",
-      "submitted": "2026-12-09",
-      "track": "reliability",
-      "link": "https://arxiv.org/pdf/2612.15035v1"
+      "link": "https://arxiv.org/pdf/2612.22855v1"
     }
   ]
 }

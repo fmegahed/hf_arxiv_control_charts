@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-21T20:39:37Z",
+    "week_start": "2026-12-14",
+    "week_end": "2026-12-21",
+    "version": "3.1.0"
+  },
+  "summary": {
+    "total_papers": 6,
+    "papers_by_track": {
+      "spc": 1,
+      "exp_design": 5,
+      "reliability": 0
+    }
+  },
+  "synthesis": "# QE ArXiv Watch Weekly\n**Week ending December 21, 2026**\n\nWhat if your process monitoring could catch a change in how sensors *depend on one another*—without taking 37 minutes to check a million-point reference set? That’s the striking practical result this week: a projected energy-distance chart cut update time from about 2.2 seconds to 14.7 milliseconds on MetroPT-3, while staying close to the exact method’s performance. For quality teams watching many correlated signals, that’s a result worth a closer look.\n\nNi et al.’s chart compares the joint distribution of a current window with a Phase I reference. That matters because a process can go wrong even when every sensor’s individual distribution looks normal: the relationships between sensors may have shifted. The method uses projected energy distances and cached random rotations to keep the computation manageable. On one benchmark, it was within 5.5% of the exact chart’s performance across 20 faults. One caveat: their approximate control-limit calibration undershot a target average run length of 50, realizing about 43 in a simulation. If you need a specific false-alarm rate, validate the calibration on your own process rather than treating the suggested correction as universal.\n\nThe DOE papers keep returning to a useful question: **how much should we trust a design rule before checking it on our problem?** Wang et al. put 20 sampling-and-surrogate combinations through 34 physics-grounded engineering cases. Rankings carried over well from matched analytical benchmarks, but a budget of ten samples per input dimension often wasn’t enough to meet the prediction-accuracy target—especially when judging the worst output rather than the average. Space-filling designs with Gaussian processes look like sensible starting points, not a substitute for case-specific accuracy and failure-probability checks.\n\nWäsche et al. bring that same practical caution to sequential experiments. In nonlinear ODE models, their profile-likelihood designs choose measurement times where predictions differ most across plausible parameter values. Those designs reduced parameter uncertainty in some settings, but were less likely to trigger early stopping during the sequence in weak-effect simulations. That’s a reminder that “learn the parameters fastest” and “reach a decision quickly” are related, but not identical, goals.\n\nTwo papers offer useful design tools for more specialized settings. Chavez et al. optimize incentives and participant allocation when treatment take-up is voluntary and effects are only partially identified. In their Ghana water-filter example, optimized prices cut a worst-case interval criterion by 51–54% for one target, compared with the original three-price design. If your study faces both arm costs and genuine uncertainty about what can be identified, this is a more tailored alternative to simply spreading incentives evenly.\n\nFor dependent time-to-event outcomes, Idais et al. find that equal allocation is surprisingly robust: in a two-arm example it retained 99.65% of optimal D-efficiency. Dose choice mattered more. And for multi-fidelity computer experiments, Niu et al. provide new constructions of nested orthogonal arrays—designs with a smaller, embedded experiment inside a larger one. It’s a technical contribution, but potentially useful when you want low- and high-fidelity runs to remain balanced and comparable.\n\nThe thread connecting the week: good designs save effort, but only if they optimize the thing you actually need—decision speed, prediction accuracy, uncertainty bounds, or detection. Which of those is the binding constraint in your next experiment?",
+  "papers": [
+    {
+      "id": "2612.31013v1",
+      "title": "Profile likelihood-based sequential design with early stopping for measurement times in nonlinear differential equation models",
+      "authors": "Julian Wäsche|Christiane Fuchs",
+      "submitted": "2026-12-18",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.31013v1"
+    },
+    {
+      "id": "2612.28262v1",
+      "title": "Benchmarking design-of-experiments guidance in physics-grounded engineering simulations",
+      "authors": "Binglin Wang|Shaoxiong Cai|Junbo Zhang|Xiaojun Duan|Yongdao Zhou|Fasheng Sun|Zhaohui Li|Jianguo Sun",
+      "submitted": "2026-12-17",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.28262v1"
+    },
+    {
+      "id": "2612.27973v1",
+      "title": "Designing Encouragement Experiments under Partial Identification",
+      "authors": "Carlos Chavez",
+      "submitted": "2026-12-17",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.27973v1"
+    },
+    {
+      "id": "2612.27589v1",
+      "title": "Energy-Distance Monitoring at Logarithmic Cost in the Reference Size",
+      "authors": "Xuelei Sherry Ni|Xiaoming Huo",
+      "submitted": "2026-12-16",
+      "track": "spc",
+      "link": "https://arxiv.org/pdf/2612.27589v1"
+    },
+    {
+      "id": "2612.25934v1",
+      "title": "New results on nested orthogonal arrays",
+      "authors": "Xiaodong Niu|Jianguo Lei|Zihong Tian",
+      "submitted": "2026-12-16",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.25934v1"
+    },
+    {
+      "id": "2612.22855v1",
+      "title": "Optimal treatment allocation in clinical trials with two time-to-event endpoints under type I censoring",
+      "authors": "Osama Idais|Eric Nyarko",
+      "submitted": "2026-12-14",
+      "track": "exp_design",
+      "link": "https://arxiv.org/pdf/2612.22855v1"
+    }
+  ],
+  "rss_item": "    <item>\n      <title>QE ArXiv Watch: Week of December 14 - December 21, 2026<\/title>\n      <link>https://huggingface.co/spaces/fmegahed/arxiv_control_charts<\/link>\n      <guid isPermaLink=\"false\">qe-weekly-2026-12-21<\/guid>\n      <pubDate>Mon, 21 Dec 2026 20:39:37 +0000<\/pubDate>\n      <description><![CDATA[\n<p># QE ArXiv Watch Weekly\n<strong>Week ending December 21, 2026<\/strong><\/p>\n\n<p>What if your process monitoring could catch a change in how sensors <em>depend on one another<\/em>—without taking 37 minutes to check a million-point reference set? That’s the striking practical result this week: a projected energy-distance chart cut update time from about 2.2 seconds to 14.7 milliseconds on MetroPT-3, while staying close to the exact method’s performance. For quality teams watching many correlated signals, that’s a result worth a closer look.<\/p>\n\n<p>Ni et al.’s chart compares the joint distribution of a current window with a Phase I reference. That matters because a process can go wrong even when every sensor’s individual distribution looks normal: the relationships between sensors may have shifted. The method uses projected energy distances and cached random rotations to keep the computation manageable. On one benchmark, it was within 5.5% of the exact chart’s performance across 20 faults. One caveat: their approximate control-limit calibration undershot a target average run length of 50, realizing about 43 in a simulation. If you need a specific false-alarm rate, validate the calibration on your own process rather than treating the suggested correction as universal.<\/p>\n\n<p>The DOE papers keep returning to a useful question: <strong>how much should we trust a design rule before checking it on our problem?<\/strong> Wang et al. put 20 sampling-and-surrogate combinations through 34 physics-grounded engineering cases. Rankings carried over well from matched analytical benchmarks, but a budget of ten samples per input dimension often wasn’t enough to meet the prediction-accuracy target—especially when judging the worst output rather than the average. Space-filling designs with Gaussian processes look like sensible starting points, not a substitute for case-specific accuracy and failure-probability checks.<\/p>\n\n<p>Wäsche et al. bring that same practical caution to sequential experiments. In nonlinear ODE models, their profile-likelihood designs choose measurement times where predictions differ most across plausible parameter values. Those designs reduced parameter uncertainty in some settings, but were less likely to trigger early stopping during the sequence in weak-effect simulations. That’s a reminder that “learn the parameters fastest” and “reach a decision quickly” are related, but not identical, goals.<\/p>\n\n<p>Two papers offer useful design tools for more specialized settings. Chavez et al. optimize incentives and participant allocation when treatment take-up is voluntary and effects are only partially identified. In their Ghana water-filter example, optimized prices cut a worst-case interval criterion by 51–54% for one target, compared with the original three-price design. If your study faces both arm costs and genuine uncertainty about what can be identified, this is a more tailored alternative to simply spreading incentives evenly.<\/p>\n\n<p>For dependent time-to-event outcomes, Idais et al. find that equal allocation is surprisingly robust: in a two-arm example it retained 99.65% of optimal D-efficiency. Dose choice mattered more. And for multi-fidelity computer experiments, Niu et al. provide new constructions of nested orthogonal arrays—designs with a smaller, embedded experiment inside a larger one. It’s a technical contribution, but potentially useful when you want low- and high-fidelity runs to remain balanced and comparable.<\/p>\n\n<p>The thread connecting the week: good designs save effort, but only if they optimize the thing you actually need—decision speed, prediction accuracy, uncertainty bounds, or detection. Which of those is the binding constraint in your next experiment?<\/p><h4>Featured Papers This Week<\/h4><ul><li><strong>Wäsche et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.31013v1\">Profile likelihood-based sequential design with early stopping for measurement times in nonlinear differential equation models<\/a> <em>(DOE)<\/em><\/li><li><strong>Wang et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.28262v1\">Benchmarking design-of-experiments guidance in physics-grounded engineering simulations<\/a> <em>(DOE)<\/em><\/li><li><strong>Chavez et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.27973v1\">Designing Encouragement Experiments under Partial Identification<\/a> <em>(DOE)<\/em><\/li><li><strong>Ni et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.27589v1\">Energy-Distance Monitoring at Logarithmic Cost in the Reference Size<\/a> <em>(SPM)<\/em><\/li><li><strong>Niu et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.25934v1\">New results on nested orthogonal arrays<\/a> <em>(DOE)<\/em><\/li><li><strong>Idais et al.<\/strong>: <a href=\"https://arxiv.org/pdf/2612.22855v1\">Optimal treatment allocation in clinical trials with two time-to-event endpoints under type I censoring<\/a> <em>(DOE)<\/em><\/li><\/ul><hr/><p><strong>Explore More:<\/strong> Visit the <a href=\"https://huggingface.co/spaces/fmegahed/arxiv_control_charts\">QE ArXiv Watch Dashboard<\/a> to browse all papers with AI summaries, interactive filtering, and paper chat.<\/p><p style=\"color: #666; font-size: 0.9em;\">This digest is automatically generated every Monday. Questions or feedback? Open an issue on our <a href=\"https://github.com/fmegahed/arxiv_control_charts\">GitHub repository<\/a>.<\/p>\n]]><\/description>\n    <\/item>"
+}
